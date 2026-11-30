@@ -46,6 +46,20 @@ sudo linux32 ./setup.sh
 
 Use the default paths for installation when required, and answer **y** to the different questions about what to install (that way you will not need the CD or the ISO to run the game)
 
+> [!IMPORTANT]
+> Some distributions are already disabling by default the compatibility that allows running 32bit applications.
+>
+> If this is your case, you will receive an error similar to the next one, when calling `setup.sh`:
+> ```
+> ./setup.sh: line 88: /root/.setup2435: cannot execute binary file: Exec format error
+> The setup program seems to have failed on x86/unknown
+> Please contact Loki Technical Support at support@lokigames.com
+> ```
+> As of November 30th, 2026:
+> - Ubuntu and Debian still have compatibility with 32bit apps by default.
+> - openSUSE Leap 16.0 and more recent versions, install the package `grub2-compat-ia32` and reboot.
+> - Red Hat Linux Enterprise 10 and clones: no solution,  apparently, as while the Kernel can be booted with 32bit compatibility, the libraries are gone. Use a Virtual Machine running a distribution that supports it.
+
 ### Patch the game
 
 Clone this repository (if you are reading this file at GitHub WebUI), and proceed to the directory where the local clone is stored (using a terminal)
